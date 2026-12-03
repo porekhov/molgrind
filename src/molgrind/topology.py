@@ -342,7 +342,13 @@ def write_atoms(itp,A_cg,mol_name,bead_types,charges,coords,ring_beads):
         else:
             bead_name = 'B' + str(b+1)
         bead_names.append(bead_name)
-        itp.write('{:5d}{:>5}{:5d}{:>5}{:>5}{:5d}{:>10.3f}{:>10.3f};\n'.format(b+1,bead_types[b],1,mol_name,'B'+str(b+1),b+1,charges[b],masses[b]))
+        # Spaces keep a bead type of any length (for example SN4aq) a separate field.
+        # The old fixed width of 5 had no separator, so only names of at most 4 characters parsed.
+        itp.write(
+            '{:>5d} {:s} {:>5d} {:>5s} {:>5s} {:>5d} {:>10.3f} {:>10.3f}\n'.format(
+                b + 1, bead_types[b], 1, mol_name, 'B' + str(b + 1), b + 1, charges[b], masses[b]
+            )
+        )
 
     return virtual, real, bead_names
 
